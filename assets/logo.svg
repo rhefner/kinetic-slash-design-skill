@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" fill="none">
+  <style>
+    .mark-letter { fill: #0B0C10; }
+    .mark-slash { fill: #1E3AFF; }
+    @media (prefers-color-scheme: dark) {
+      .mark-letter { fill: #F4F5F8; }
+      .mark-slash { fill: #60A5FA; }
+    }
+  </style>
+  <path class="mark-letter" d="M2 3H7.4V17.4L16.3 10.6H22.8L13.1 18.2L23.2 33H16.8L9.2 21.5L7.4 22.9V33H2V3Z" />
+  <path class="mark-slash" d="M33.7 3H39L30.5 33H25.2L33.7 3Z" />
+</svg>

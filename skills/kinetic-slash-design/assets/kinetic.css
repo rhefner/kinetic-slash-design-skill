@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Kinetic / Slash Design System — Motion Choreography, Scroll Timelines,
+   Directional Ink-Wipes, Gravity Backdrop & Programmatic Motion Levels
+   ========================================================================== */
+
+/* View Transitions Choreography */
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(page-stage) {
+  animation: page-leave var(--ks-vt-leave, 0.28s) var(--ease-out-expo) both;
+}
+
+::view-transition-new(page-stage) {
+  animation: page-enter var(--ks-vt-enter, 0.44s) var(--ease-out-expo) both;
+}
+
+@keyframes page-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Reading Thread (Pure CSS Scroll-Driven) */
+.scroll-thread {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cobalt-fill) 0%, var(--scroll-mid) 65%, var(--scroll-end) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 95;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-thread {
+      animation: thread-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes thread-grow {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Native Scroll-Driven Hero Parallax */
+    .hero-line-1 {
+      animation: slide-left-scroll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 72vh;
+    }
+
+    .hero-line-3 {
+      animation: slide-right-scroll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 72vh;
+    }
+
+    .hero-line-2 .chromatic-pill-shell {
+      animation: pill-scroll-bloom linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 65vh;
+    }
+
+    @keyframes slide-left-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-3vw, 0, 0); }
+    }
+
+    @keyframes slide-right-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(3vw, 0, 0); }
+    }
+
+    @keyframes pill-scroll-bloom {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(1.08); }
+    }
+  }
+}
+
+/* Scroll-Scaling Contrast Chapter & Staggered Row Glide */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dark-chapter {
+      animation: chapter-emerge linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+
+    @keyframes chapter-emerge {
+      from {
+        transform: scale(0.955);
+        border-radius: 36px;
+      }
+      to {
+        transform: scale(1);
+        border-radius: 0px;
+      }
+    }
+
+    .oss-row {
+      animation: row-glide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+
+    @keyframes row-glide-in {
+      from {
+        opacity: 0.42;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+/* Aurora Background Drift (Houdini @property Gradient Animation) */
+@keyframes aurora-drift {
+  0% {
+    --aurora-angle: 118deg;
+    --aurora-pos: 24%;
+  }
+  50% {
+    --aurora-angle: 168deg;
+    --aurora-pos: 74%;
+  }
+  100% {
+    --aurora-angle: 224deg;
+    --aurora-pos: 38%;
+  }
+}
+
+/* ==========================================================================
+   Unboxed Full-Bleed Gravity Constellation Hero Backdrop
+   ========================================================================== */
+.gravity-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(
+    ellipse 104% 90% at 54% 46%,
+    #000 54%,
+    rgba(0, 0, 0, 0.76) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 104% 90% at 54% 46%,
+    #000 54%,
+    rgba(0, 0, 0, 0.76) 78%,
+    transparent 100%
+  );
+}
+
+.gravity-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Directional Accent Ink-Wipe Curtains
+   ========================================================================== */
+
+/* Semantic Surface Selectors */
+.pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt-fill);
+  clip-path: inset(100% 0 0 0);
+  z-index: -1;
+  transition: clip-path 0.45s var(--ease-out-expo);
+}
+
+.pill-btn:hover::before,
+.pill-btn:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.find-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt-fill);
+  z-index: -1;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.54s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.find-row[data-wipe="top"]::before {
+  clip-path: inset(0 0 100% 0);
+}
+
+.find-row[data-wipe="bottom"]::before {
+  clip-path: inset(100% 0 0 0);
+}
+
+.find-row:hover::before,
+.find-row:has(.find-title:focus-visible)::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.oss-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--oss-wipe-bg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.52s var(--ease-out-expo);
+}
+
+.oss-link:hover::before,
+.oss-link:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.cv-invite-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt-fill);
+  z-index: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.58s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.cv-invite-btn[data-wipe="top"]::before {
+  clip-path: inset(0 0 100% 0);
+}
+
+.cv-invite-btn[data-wipe="bottom"]::before {
+  clip-path: inset(100% 0 0 0);
+}
+
+.cv-invite-btn:hover::before,
+.cv-invite-btn:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.role-trigger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt-fill);
+  z-index: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.54s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.role-item:not(.is-open) .role-trigger[data-wipe="top"]::before {
+  clip-path: inset(0 0 100% 0);
+}
+
+.role-item:not(.is-open) .role-trigger[data-wipe="bottom"]::before {
+  clip-path: inset(100% 0 0 0);
+}
+
+.role-item:not(.is-open) .role-trigger:hover::before,
+.role-item:not(.is-open) .role-trigger:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Opt-In Generic Ink-Wipe Curtain Recipe
+   Apply [data-ink-wipe-surface] or .ks-wipe-row to any interactive element.
+   Optionally pair with data-wipe="top" | "bottom" | "left" for directional
+   entry/exit, or override --ks-wipe-bg locally (e.g. var(--oss-wipe-bg)). */
+.ks-wipe-row,
+[data-ink-wipe-surface] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ks-wipe-row::before,
+[data-ink-wipe-surface]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ks-wipe-bg, var(--cobalt-fill));
+  z-index: -1;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.54s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.ks-wipe-row[data-wipe="top"]::before,
+[data-ink-wipe-surface][data-wipe="top"]::before {
+  clip-path: inset(0 0 100% 0);
+}
+
+.ks-wipe-row[data-wipe="bottom"]::before,
+[data-ink-wipe-surface][data-wipe="bottom"]::before {
+  clip-path: inset(100% 0 0 0);
+}
+
+.ks-wipe-row[data-wipe="left"]::before,
+[data-ink-wipe-surface][data-wipe="left"]::before {
+  clip-path: inset(0 100% 0 0);
+}
+
+.ks-wipe-row:hover::before,
+.ks-wipe-row:focus-visible::before,
+.ks-wipe-row:has(:focus-visible)::before,
+[data-ink-wipe-surface]:hover::before,
+[data-ink-wipe-surface]:focus-visible::before,
+[data-ink-wipe-surface]:has(:focus-visible)::before {
+  clip-path: inset(0 0 0 0);
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Programmatic Motion Levels & Reduced Motion Respect
+   Set data-ks-motion="reduced" (Level 1) or data-ks-motion="none" (Level 0)
+   on :root to dial motion down without removing this stylesheet.
+   ========================================================================== */
+
+/* Level 1: Restrained Motion — disables scroll parallax & viewport scaling
+   while preserving subtle interactive ink-wipes and the reading thread. */
+:root[data-ks-motion="reduced"] {
+  --ks-vt-leave: 0.14s;
+  --ks-vt-enter: 0.18s;
+}
+
+:root[data-ks-motion="reduced"] .dark-chapter,
+:root[data-ks-motion="reduced"] .oss-row,
+:root[data-ks-motion="reduced"] .hero-line-1,
+:root[data-ks-motion="reduced"] .hero-line-3 {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+:root[data-ks-motion="reduced"] .dark-chapter {
+  border-radius: 0 !important;
+}
+
+:root[data-ks-motion="reduced"] .hero-line-2 .chromatic-pill-shell {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Level 0: Zero Motion — mirrors prefers-reduced-motion programmatically */
+:root[data-ks-motion="none"] {
+  scroll-behavior: auto;
+  --ks-vt-leave: 0.01ms;
+  --ks-vt-enter: 0.01ms;
+}
+
+:root[data-ks-motion="none"] *,
+:root[data-ks-motion="none"] *::before,
+:root[data-ks-motion="none"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+:root[data-ks-motion="none"] .dark-chapter,
+:root[data-ks-motion="none"] .oss-row,
+:root[data-ks-motion="none"] .hero-line-1,
+:root[data-ks-motion="none"] .hero-line-3,
+:root[data-ks-motion="none"] .hero-line-2 .chromatic-pill-shell {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+:root[data-ks-motion="none"] .scroll-thread {
+  animation: none !important;
+  transform: scaleX(0) !important;
+}
+
+:root[data-ks-motion="none"] .dark-chapter {
+  border-radius: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  :root {
+    --ks-vt-leave: 0.01ms;
+    --ks-vt-enter: 0.01ms;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .dark-chapter,
+  .oss-row,
+  .hero-line-1,
+  .hero-line-3 {
+    transform: none !important;
+    opacity: 1 !important;
+    border-radius: 0 !important;
+  }
+}

@@ -1,0 +1,289 @@
+/* ==========================================================================
+   Kinetic / Slash Design System — Base Tokens (Light & Dark)
+   Custom Properties, Houdini @property Registration & Customization Knobs
+   ========================================================================== */
+
+@property --aurora-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 132deg;
+}
+
+@property --aurora-pos {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 32%;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Light Gallery Canvas Tokens */
+  --bg: #FAFAFC;
+  --surface: #FFFFFF;
+  --header-bg: rgba(250, 250, 252, 0.94);
+  --ink: #0B0C10;
+  --ink-body: #1E222D;
+  --cobalt: #1E3AFF;
+  --cobalt-fill: #1E3AFF;
+  --cobalt-on-dark: #60A5FA;
+  --on-accent: #FAFAFC;
+  --on-accent-muted: #DBEAFE;
+  --muted: #5A6273;
+  --rule: #E3E6EE;
+  --rule-strong: #CFD4E2;
+  --chip-bg: #FAFAFC;
+  --logo-slash-header: #1E3AFF;
+  --logo-slash: var(--logo-slash-header);
+  --logo-slash-glow: none;
+  --theme-thumb-bg: #0B0C10;
+  --theme-thumb-ink: #FAFAFC;
+  --theme-thumb-shadow: 0 2px 6px rgba(11, 12, 16, 0.22);
+  --scroll-mid: #6D8CFF;
+  --scroll-end: #00C2FF;
+  --oss-wipe-bg: linear-gradient(90deg, rgba(30, 58, 255, 0.34) 0%, rgba(30, 58, 255, 0.14) 55%, rgba(96, 165, 250, 0.05) 100%);
+  --aurora-c1: 30, 58, 255;
+  --aurora-c2: 0, 198, 255;
+  --aurora-c3: 116, 75, 255;
+  --aurora-c4: 112, 72, 255;
+  --aurora-fade-rgb: 11, 12, 16;
+  --aurora-a1: 0.42;
+  --aurora-a2: 0.76;
+  --aurora-a3: 0.34;
+  --aurora-a4: 0.46;
+  --aurora-a5: 0.22;
+  --aurora-a6: 0.36;
+  --hero-wash: none;
+  --palette-texture: none;
+  --hero-texture-opacity: 0;
+
+  /* Tonal Feature Chapter & Footer Tokens (Light Mode) */
+  --dark-bg: #F2F4F9;
+  --dark-surface: #FFFFFF;
+  --dark-panel: #FFFFFF;
+  --dark-panel-hover: #FFFFFF;
+  --dark-panel-hover-border: rgba(30, 58, 255, 0.34);
+  --dark-ink: #0B0C10;
+  --dark-body: #1E222D;
+  --dark-muted: #5A6273;
+  --dark-accent: #1E3AFF;
+  --dark-accent-soft: #1E3AFF;
+  --dark-rule: #DDE2EE;
+  --dark-token-bg: rgba(30, 58, 255, 0.05);
+  --dark-token-border: rgba(30, 58, 255, 0.18);
+  --dark-token-hover-bg: rgba(30, 58, 255, 0.12);
+  --dark-token-hover-border: rgba(30, 58, 255, 0.42);
+  --dark-aurora-opacity: calc(0.16 * var(--ks-aurora-scale, 1));
+  --chapter-border: #E3E6EE;
+  --footer-bg: #F2F4F9;
+  --footer-rule: #DDE2EE;
+  --oss-hover-ink: #1E3AFF;
+
+  /* Unboxed Hero Gravity Constellation Tokens (Light Gallery Mode) */
+  --grav-star-idle: rgba(30, 58, 255, 0.36);
+  --grav-star-mid: rgba(30, 58, 255, 0.64);
+  --grav-star-hot: #1E3AFF;
+  --grav-star-glow-idle: rgba(30, 58, 255, 0.16);
+  --grav-star-glow-hot: rgba(30, 58, 255, 0.32);
+  --grav-line-soft: rgba(30, 58, 255, 0.18);
+  --grav-line-hot: rgba(30, 58, 255, 0.48);
+  --grav-well-glow: radial-gradient(
+    circle,
+    rgba(30, 58, 255, 0.1) 0%,
+    rgba(59, 130, 246, 0.04) 45%,
+    transparent 72%
+  );
+  --grav-shockwave: rgba(30, 58, 255, 0.46);
+  --grav-shockwave-glow: rgba(30, 58, 255, 0.18);
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-ease: linear(
+    0, 0.014, 0.056 2.4%, 0.214 5.8%, 0.545 12.6%,
+    0.748 18.2%, 0.884 23.8%, 0.964 29.6%, 1.007 35.8%,
+    1.021 42.8%, 1.016 51.4%, 1.004 65.2%, 1
+  );
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --max-w: 1440px;
+
+  interpolate-size: allow-keywords;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Customization Knobs (override on :root in your application stylesheet)
+     --ks-texture-scale: 0 = flat/zero texture, 0.5 = subtle, 1 = default, 1.35 = expressive
+     --ks-aurora-scale:  0 = disable aurora wash, 1 = default */
+  --ks-texture-scale: 1;
+  --ks-aurora-scale: 1;
+}
+
+:root[data-resolved-theme="dark"],
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0B0C10;
+  --surface: #121520;
+  --header-bg: rgba(11, 12, 16, 0.92);
+  --ink: #F4F5F8;
+  --ink-body: #D6DBE8;
+  --cobalt: #6D8CFF;
+  --cobalt-fill: #1E3AFF;
+  --cobalt-on-dark: #60A5FA;
+  --on-accent: #FAFAFC;
+  --on-accent-muted: #DBEAFE;
+  --muted: #9EA6BA;
+  --rule: rgba(244, 245, 248, 0.13);
+  --rule-strong: rgba(244, 245, 248, 0.24);
+  --chip-bg: rgba(244, 245, 248, 0.06);
+  --logo-slash-header: #60A5FA;
+  --logo-slash: var(--logo-slash-header);
+  --logo-slash-glow: drop-shadow(0 0 10px rgba(96, 165, 250, 0.45));
+  --theme-thumb-bg: #F4F5F8;
+  --theme-thumb-ink: #0B0C10;
+  --theme-thumb-shadow: 0 0 14px rgba(96, 165, 250, 0.44), 0 2px 6px rgba(0, 0, 0, 0.45);
+  --scroll-mid: #6D8CFF;
+  --scroll-end: #00C2FF;
+  --oss-wipe-bg: linear-gradient(90deg, rgba(30, 58, 255, 0.34) 0%, rgba(30, 58, 255, 0.14) 55%, rgba(96, 165, 250, 0.05) 100%);
+  --aurora-c1: 30, 58, 255;
+  --aurora-c2: 0, 198, 255;
+  --aurora-c3: 116, 75, 255;
+  --aurora-c4: 112, 72, 255;
+  --aurora-fade-rgb: 11, 12, 16;
+  --aurora-a1: 0.42;
+  --aurora-a2: 0.76;
+  --aurora-a3: 0.34;
+  --aurora-a4: 0.46;
+  --aurora-a5: 0.22;
+  --aurora-a6: 0.36;
+  --hero-wash: none;
+  --palette-texture: none;
+  --hero-texture-opacity: 0;
+
+  --dark-bg: #131620;
+  --dark-surface: #191D2B;
+  --dark-panel: rgba(244, 245, 248, 0.04);
+  --dark-panel-hover: rgba(250, 250, 252, 0.065);
+  --dark-panel-hover-border: rgba(96, 165, 250, 0.36);
+  --dark-ink: #F4F5F8;
+  --dark-body: #DFE4F2;
+  --dark-muted: #A2ACC4;
+  --dark-accent: #D7E3FF;
+  --dark-accent-soft: #93C5FD;
+  --dark-rule: rgba(244, 245, 248, 0.14);
+  --dark-token-bg: rgba(250, 250, 252, 0.05);
+  --dark-token-border: rgba(250, 250, 252, 0.16);
+  --dark-token-hover-bg: rgba(30, 58, 255, 0.24);
+  --dark-token-hover-border: rgba(96, 165, 250, 0.58);
+  --dark-aurora-opacity: calc(0.72 * var(--ks-aurora-scale, 1));
+  --chapter-border: rgba(244, 245, 248, 0.11);
+  --footer-bg: #07080C;
+  --footer-rule: rgba(244, 245, 248, 0.14);
+  --oss-hover-ink: #FFFFFF;
+
+  /* Unboxed Hero Gravity Constellation Tokens (Dark Gallery Mode) */
+  --grav-star-idle: #6366F1;
+  --grav-star-mid: #38BDF8;
+  --grav-star-hot: #EFF8FF;
+  --grav-star-glow-idle: rgba(99, 102, 241, 0.58);
+  --grav-star-glow-hot: rgba(125, 211, 252, 0.85);
+  --grav-line-soft: #60A5FA;
+  --grav-line-hot: #BAE6FD;
+  --grav-well-glow: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.2) 0%,
+    rgba(30, 58, 255, 0.11) 42%,
+    transparent 72%
+  );
+  --grav-shockwave: rgba(125, 211, 252, 0.92);
+  --grav-shockwave-glow: rgba(56, 189, 248, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #0B0C10;
+    --surface: #121520;
+    --header-bg: rgba(11, 12, 16, 0.92);
+    --ink: #F4F5F8;
+    --ink-body: #D6DBE8;
+    --cobalt: #6D8CFF;
+    --cobalt-fill: #1E3AFF;
+    --cobalt-on-dark: #60A5FA;
+    --on-accent: #FAFAFC;
+    --on-accent-muted: #DBEAFE;
+    --muted: #9EA6BA;
+    --rule: rgba(244, 245, 248, 0.13);
+    --rule-strong: rgba(244, 245, 248, 0.24);
+    --chip-bg: rgba(244, 245, 248, 0.06);
+    --logo-slash-header: #60A5FA;
+    --logo-slash: var(--logo-slash-header);
+    --logo-slash-glow: drop-shadow(0 0 10px rgba(96, 165, 250, 0.45));
+    --theme-thumb-bg: #F4F5F8;
+    --theme-thumb-ink: #0B0C10;
+    --theme-thumb-shadow: 0 0 14px rgba(96, 165, 250, 0.44), 0 2px 6px rgba(0, 0, 0, 0.45);
+    --scroll-mid: #6D8CFF;
+    --scroll-end: #00C2FF;
+    --oss-wipe-bg: linear-gradient(90deg, rgba(30, 58, 255, 0.34) 0%, rgba(30, 58, 255, 0.14) 55%, rgba(96, 165, 250, 0.05) 100%);
+    --aurora-c1: 30, 58, 255;
+    --aurora-c2: 0, 198, 255;
+    --aurora-c3: 116, 75, 255;
+    --aurora-c4: 112, 72, 255;
+    --aurora-fade-rgb: 11, 12, 16;
+    --aurora-a1: 0.42;
+    --aurora-a2: 0.76;
+    --aurora-a3: 0.34;
+    --aurora-a4: 0.46;
+    --aurora-a5: 0.22;
+    --aurora-a6: 0.36;
+    --hero-wash: none;
+    --palette-texture: none;
+    --hero-texture-opacity: 0;
+
+    --dark-bg: #131620;
+    --dark-surface: #191D2B;
+    --dark-panel: rgba(244, 245, 248, 0.04);
+    --dark-panel-hover: rgba(250, 250, 252, 0.065);
+    --dark-panel-hover-border: rgba(96, 165, 250, 0.36);
+    --dark-ink: #F4F5F8;
+    --dark-body: #DFE4F2;
+    --dark-muted: #A2ACC4;
+    --dark-accent: #D7E3FF;
+    --dark-accent-soft: #93C5FD;
+    --dark-rule: rgba(244, 245, 248, 0.14);
+    --dark-token-bg: rgba(250, 250, 252, 0.05);
+    --dark-token-border: rgba(250, 250, 252, 0.16);
+    --dark-token-hover-bg: rgba(30, 58, 255, 0.24);
+    --dark-token-hover-border: rgba(96, 165, 250, 0.58);
+    --dark-aurora-opacity: calc(0.72 * var(--ks-aurora-scale, 1));
+    --chapter-border: rgba(244, 245, 248, 0.11);
+    --footer-bg: #07080C;
+    --footer-rule: rgba(244, 245, 248, 0.14);
+    --oss-hover-ink: #FFFFFF;
+
+    --grav-star-idle: #6366F1;
+    --grav-star-mid: #38BDF8;
+    --grav-star-hot: #EFF8FF;
+    --grav-star-glow-idle: rgba(99, 102, 241, 0.58);
+    --grav-star-glow-hot: rgba(125, 211, 252, 0.85);
+    --grav-line-soft: #60A5FA;
+    --grav-line-hot: #BAE6FD;
+    --grav-well-glow: radial-gradient(
+      circle,
+      rgba(56, 189, 248, 0.2) 0%,
+      rgba(30, 58, 255, 0.11) 42%,
+      transparent 72%
+    );
+    --grav-shockwave: rgba(125, 211, 252, 0.92);
+    --grav-shockwave-glow: rgba(56, 189, 248, 0.55);
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kinetic-slash-design",
+  "displayName": "Kinetic / Slash Design System",
+  "description": "Portable, framework-agnostic design system skill for gallery-editorial websites: sculptural Bricolage Grotesque + italic Instrument Serif + DM Sans typography, 21 light/dark textured palettes, pure-CSS scroll choreography, directional clip-path ink-wipe curtains, an optional R2-sequence GravityField physics canvas, and dialable Flair Levels (0–3).",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design a personal portfolio using the Kinetic / Slash skill at Flair Level 2 with the Cedar Smoke palette",
+    "Build a calm Level 1 Tactile Print documentation site with a custom forest emerald accent and zero canvas graphics",
+    "Restyle this landing page at Flair Level 3 with the 21-palette ThemeSwitcher, directional ink-wipes, and the GravityField hero canvas"
+  ]
+}
